@@ -27,12 +27,6 @@ services:
     labels:
       - "traefik.enable=true"
 
-      # HTTP -> HTTPS redirect
-      - "traefik.http.routers.vaultwarden-http.rule=Host(`${VAULTWARDEN_DOMAIN:-disabled.invalid}`)"
-      - "traefik.http.routers.vaultwarden-http.entrypoints=web"
-      - "traefik.http.routers.vaultwarden-http.middlewares=redirect-https"
-      - "traefik.http.middlewares.redirect-https.redirectscheme.scheme=https"
-
       # HTTPS router
       - "traefik.http.routers.vaultwarden.rule=Host(`${VAULTWARDEN_DOMAIN:-disabled.invalid}`)"
       - "traefik.http.routers.vaultwarden.entrypoints=websecure"
